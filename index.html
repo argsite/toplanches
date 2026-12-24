@@ -50,6 +50,7 @@
         <a href="#sec-destaques" class="px-4 py-2 bg-gradient-to-r from-orange-600 to-amber-500 text-white font-black rounded-full text-sm shadow-sm hover:opacity-90 transition">🔥 Mais Pedidos</a>
         <a href="#sec-lanches" class="px-4 py-2 bg-orange-100 text-orange-700 font-bold rounded-full text-sm hover:bg-orange-200 transition">🍔 Hambúrguer</a>
         <a href="#sec-hotdog" class="px-4 py-2 bg-yellow-100 text-yellow-700 font-bold rounded-full text-sm hover:bg-yellow-200 transition">🌭 Cachorro-quente</a>
+        <a href="#sec-parmegiana" class="px-4 py-2 bg-orange-100 text-orange-700 font-bold rounded-full text-sm hover:bg-orange-200 transition">🍽️ Parmegiana</a>
         <a href="#sec-batatas" class="px-4 py-2 bg-amber-100 text-amber-700 font-bold rounded-full text-sm hover:bg-amber-200 transition">🍟 Batatas</a>
         <a href="#sec-combos" class="px-4 py-2 bg-black text-orange-500 font-bold rounded-full text-sm hover:bg-gray-800 transition shadow-sm">⭐ Combos</a>
         <a href="#sec-acai" class="px-4 py-2 bg-purple-100 text-purple-700 font-bold rounded-full text-sm hover:bg-purple-200 transition">💜 Açaí</a>
@@ -82,6 +83,12 @@
         <!-- Categoria: Cachorro-quente -->
         <h2 id="sec-hotdog" class="scroll-mt-24 text-2xl font-black text-gray-900 mb-4 border-b-2 border-yellow-500 pb-1 uppercase mt-8">Cardápio Cachorro Quente</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8" id="menu-hotdog">
+            <!-- Os itens serão gerados via JS -->
+        </div>
+
+        <!-- Categoria: Parmegiana -->
+        <h2 id="sec-parmegiana" class="scroll-mt-24 text-2xl font-black text-gray-900 mb-4 border-b-2 border-orange-500 pb-1 uppercase mt-8">Cardápio Parmegiana</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8" id="menu-parmegiana">
             <!-- Os itens serão gerados via JS -->
         </div>
 
@@ -310,7 +317,7 @@
                 closesAt = 23;
             }
 
-            isOpen = (hour >= 19 && hour < closesAt);
+      //      isOpen = (hour >= 19 && hour < closesAt);
 
             const badge = document.getElementById('store-status-badge');
             const dot = document.getElementById('store-status-dot');
@@ -340,6 +347,14 @@
         // Você pode adicionar mais fotos e itens aqui conforme desejar!
              const dbMaisPedidos = [
             {
+                id: 'pm1', // ID do item no banco (ex: l6 = DUPLO BACON CHEDDAR)
+                type: 'parmegiana',
+                tag: '🤩 Novidade!',
+                image: 'parmegiana.jpeg', // INSIRA A URL OU CAMINHO DA FOTO DO LANCHE AQUI
+                fallbackText: 'Parmegiana'
+            },
+            
+             {
                 id: 'l6', // ID do item no banco (ex: l6 = DUPLO BACON CHEDDAR)
                 type: 'lanche',
                 tag: '🔥 O Campeão',
@@ -375,6 +390,7 @@
         let currentProductType = null;
         let currentProductQty = 1;
         let currentProductOption = null;
+        let currentProductUnitPrice = 0;
         let currentAdicionais = {};
         let currentAcaiSelectedCount = 0;
 
@@ -388,17 +404,17 @@
             { id: 'h6', name: 'X FRANGO', price: 27.00, desc: 'Pão, hambúrguer artesanal, frango, mussarela, tomate, maionese e catupiry.' },
             { id: 'h7', name: 'X-CALABRESA', price: 28.00, desc: 'Pão, hambúrguer artesanal, mussarela, calabresa, tomate, maionese e catupiry.' },
             { id: 'h8', name: 'X-BACON', price: 28.00, desc: 'Pão, hambúrguer artesanal, mussarela, bacon, tomate, maionese e catupiry.' },
-            { id: 'h9', name: 'X SALADA BACON', price: 30.00, desc: 'Pão, hambúrguer artesanal, bacon, alface, mussarela, tomate, maionese e catupiry.' },
+            /*{ id: 'h9', name: 'X SALADA BACON', price: 30.00, desc: 'Pão, hambúrguer artesanal, bacon, alface, mussarela, tomate, maionese e catupiry.' },*/
             { id: 'h10', name: 'CALABACON', price: 32.00, desc: 'Pão, hambúrguer artesanal, mussarela, calabresa, bacon, tomate, maionese e catupiry.' },
             { id: 'h11', name: 'BACON CHEDDAR', price: 32.00, desc: 'Pão, hambúrguer artesanal, mussarela, bacon, cheddar, tomate, maionese e catupiry.' },
             { id: 'h12', name: 'FRANGO 3 QUEIJOS', price: 34.00, desc: 'Pão, hambúrguer artesanal, frango, mussarela, cheddar, tomate, maionese e catupiry.' },
-            { id: 'l1', name: 'CALAFRANGO', price: 34.00, desc: 'Pão, hambúrguer artesanal, calabresa, mussarela, frango, tomate, maionese e catupiry.' },
-            { id: 'l2', name: 'FRANBACON', price: 34.00, desc: 'Pão, hambúrguer artesanal, frango, bacon, mussarela, tomate, maionese e catupiry.' },
-            { id: 'l3', name: 'TOP BACON', price: 36.00, desc: 'Pão, hambúrguer artesanal, bacon, 100 gramas de catupiry, mussarela, tomate e maionese.' },
-            { id: 'l4', name: 'DUPLO BURGUER CHEDDAR', price: 32.00, desc: 'Pão, 2 hambúrgueres artesanais, cheddar, maionese e catupiry.' },
-            { id: 'l5', name: 'TOP LANCHE 2.0', price: 38.00, desc: 'Pão, 2 hambúrgueres artesanais, mussarela, tomate, maionese, cebola fatiada, molho barbecue, cheddar e catupiry.' },
+            /*{ id: 'l1', name: 'CALAFRANGO', price: 34.00, desc: 'Pão, hambúrguer artesanal, calabresa, mussarela, frango, tomate, maionese e catupiry.' },*/
+            /*{ id: 'l2', name: 'FRANBACON', price: 34.00, desc: 'Pão, hambúrguer artesanal, frango, bacon, mussarela, tomate, maionese e catupiry.' },*/
+            /*{ id: 'l3', name: 'TOP BACON', price: 36.00, desc: 'Pão, hambúrguer artesanal, bacon, 100 gramas de catupiry, mussarela, tomate e maionese.' },*/
+            /*{ id: 'l4', name: 'DUPLO BURGUER CHEDDAR', price: 32.00, desc: 'Pão, 2 hambúrgueres artesanais, cheddar, maionese e catupiry.' },*/
+            { id: 'l5', name: 'TOP LANCHE 2.0', price: 40.00, desc: 'Pão, 1 hambúrguer artesanal, mussarela, tomate, maionese, cebola fatiada, molho barbecue, cheddar e catupiry.' },
             { id: 'l6', name: 'DUPLO BACON CHEDDAR', price: 43.00, desc: 'Pão, 2 hambúrgueres artesanais, bacon, cheddar, mussarela, tomate, maionese e catupiry.' },
-            { id: 'l7', name: 'BACON 3 QUEIJOS', price: 36.00, desc: 'Pão, 1 hambúrguer artesanal, bacon, cheddar e mussarela, tomate, maionese e catupiry.' },
+            /*{ id: 'l7', name: 'BACON 3 QUEIJOS', price: 36.00, desc: 'Pão, 1 hambúrguer artesanal, bacon, cheddar e mussarela, tomate, maionese e catupiry.' },*/
             { id: 'l8', name: 'X TUDO', price: 50.00, desc: 'Pão, hambúrguer artesanal, frango, bacon, calabresa, mussarela, tomate, alface, 1 salsicha, batata palha, ovo, milho, maionese e catupiry.' }
         ];
 
@@ -414,6 +430,11 @@
            /* { id: 'cq9', name: 'CACHORRO QUENTE CARNE MOÍDA', price: 26.00, desc: 'Pão, 2 salsichas, carne moída, mussarela, tomate, molho especial, batata palha e maionese.' }, */
             { id: 'cq10', name: 'CACHORRO QUENTE CALABACON', price: 26.00, desc: 'Pão, 2 salsichas, calabresa, bacon, mussarela, tomate, molho especial, batata palha e maionese.' },
             { id: 'cq11', name: 'CACHORRO QUENTE 3 QUEIJOS', price: 26.00, desc: 'Pão, 2 salsichas, requeijão, cheddar, mussarela, tomate, molho especial, batata palha e maionese.' }
+        ];
+
+        const dbParmegiana = [
+            { id: 'pm1', name: 'PARMEGIANA DE FRANGO', price: 25.00, desc: 'Acompanha arroz branco e batata frita. Escolha o tamanho.', options: ['Média', 'Grande'], sizePrices: { 'Média': 25.00, 'Grande': 29.00 } },
+            { id: 'pm2', name: 'PARMEGIANA DE CARNE', price: 30.00, desc: 'Acompanha arroz branco e batata frita. Escolha o tamanho.', options: ['Média', 'Grande'], sizePrices: { 'Média': 30.00, 'Grande': 35.00 } }
         ];
 
         const dbBatatas = [
@@ -454,7 +475,10 @@
             { id: 'a2', name: 'Bacon', price: 6.00 },
             { id: 'a3', name: 'Calabresa', price: 6.00 },
             { id: 'a4', name: 'Cheddar', price: 6.00 },
-            { id: 'a5', name: 'Catupiry', price: 6.00 }
+            { id: 'a5', name: 'Catupiry', price: 6.00 },
+            { id: 'a6', name: 'Frango', price: 6.00 },
+            { id: 'a5', name: 'Milho', price: 2.00 },
+            { id: 'a5', name: 'Alface', price: 2.00 }
         ];
 
         const dbAcai = [
@@ -511,6 +535,14 @@
                 containerHotdog.innerHTML = '';
                 dbHotdog.forEach(item => {
                     containerHotdog.innerHTML += createProductCard(item, 'hotdog');
+                });
+            }
+
+            const containerParmegiana = document.getElementById('menu-parmegiana');
+            if (containerParmegiana) {
+                containerParmegiana.innerHTML = '';
+                dbParmegiana.forEach(item => {
+                    containerParmegiana.innerHTML += createProductCard(item, 'parmegiana');
                 });
             }
 
@@ -599,6 +631,7 @@
         function findProductById(id, type) {
             if (type === 'lanche') return dbLanches.find(p => p.id === id);
             if (type === 'hotdog') return dbHotdog.find(p => p.id === id);
+            if (type === 'parmegiana') return dbParmegiana.find(p => p.id === id);
             if (type === 'batata') return dbBatatas.find(p => p.id === id);
             if (type === 'combo') return dbCombosAcai.find(p => p.id === id) || dbCombosBatata.find(p => p.id === id);
             if (type === 'acai') return dbAcai.find(p => p.id === id);
@@ -658,12 +691,13 @@
             currentProductType = type;
             currentProductQty = 1;
             currentProductOption = item.options ? item.options[0] : null;
+            currentProductUnitPrice = item.sizePrices?.[currentProductOption] ?? item.price;
             currentAdicionais = {}; // Limpa adicionais
             currentAcaiSelectedCount = 0;
 
             document.getElementById('modal-p-name').innerText = item.name;
             document.getElementById('modal-p-desc').innerText = item.desc;
-            document.getElementById('modal-p-price').innerText = formatMoney(item.price);
+            document.getElementById('modal-p-price').innerText = formatMoney(currentProductUnitPrice);
             document.getElementById('modal-p-qty').innerText = currentProductQty;
             document.getElementById('modal-p-obs').value = ''; // Limpa o campo de observações ao abrir
 
@@ -742,14 +776,17 @@
             const optionsList = document.getElementById('options-list');
             optionsList.innerHTML = currentProduct.options.map(opt => `
                 <button type="button" onclick="selectProductOption('${opt}')" class="flex-1 py-2.5 px-4 rounded-xl border-2 font-bold text-sm transition ${opt === currentProductOption ? 'border-orange-600 bg-orange-50 text-orange-600 shadow-sm' : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50'}">
-                    ${opt}
+                    ${currentProduct.sizePrices?.[opt] !== undefined ? `${opt} - ${formatMoney(currentProduct.sizePrices[opt])}` : opt}
                 </button>
             `).join('');
         }
 
         function selectProductOption(opt) {
             currentProductOption = opt;
+            currentProductUnitPrice = currentProduct.sizePrices?.[opt] ?? currentProduct.price;
+            document.getElementById('modal-p-price').innerText = formatMoney(currentProductUnitPrice);
             renderProductOptions();
+            updateModalTotal();
         }
 
         function changeModalQty(delta) {
@@ -809,7 +846,7 @@
                 }
             }
 
-            const itemTotalPrice = (currentProduct.price + totalAdicionais) * currentProductQty;
+            const itemTotalPrice = (currentProductUnitPrice + totalAdicionais) * currentProductQty;
             document.getElementById('modal-p-total').innerText = formatMoney(itemTotalPrice);
         }
 
@@ -826,12 +863,13 @@
                 }
             }
 
-            const itemTotalPrice = (currentProduct.price + totalAdicionais) * currentProductQty;
+            const itemTotalPrice = (currentProductUnitPrice + totalAdicionais) * currentProductQty;
             const observation = document.getElementById('modal-p-obs').value.trim();
 
             cart.push({
                 product: currentProduct,
                 qty: currentProductQty,
+                unitPrice: currentProductUnitPrice,
                 extras: extrasSelected,
                 selectedOption: currentProductOption,
                 obs: observation,
@@ -988,7 +1026,7 @@
                 subtotal += item.totalPrice;
                 const optionText = item.selectedOption ? ` (${item.selectedOption.toUpperCase()})` : '';
                 // Item principal
-                text += `-> ${item.qty}x ${item.product.name.toUpperCase()}${optionText} (R$ ${(item.product.price * item.qty).toFixed(2).replace('.',',')})\n`;
+                text += `-> ${item.qty}x ${item.product.name.toUpperCase()}${optionText} (R$ ${(item.unitPrice * item.qty).toFixed(2).replace('.',',')})\n`;
                 
                 // Se for combo (ID começa com 'cb'), especifica os itens inclusos no comprovante
                 if (item.product.id && item.product.id.startsWith('cb') && item.product.desc) {
